@@ -50,6 +50,7 @@
   --radius-24: 24px;
   --radius-32: 32px;
   --radius-full: 9999px;
+  --max-width: 582px;
   /* Shadows */
   --shadow-border-color: rgba(0, 0, 0, 0.05);
   --shadow-medium: 0 8px 30px rgba(0, 0, 0, 0.12);

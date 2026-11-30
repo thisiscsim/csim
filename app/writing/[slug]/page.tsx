@@ -17,7 +17,7 @@ export async function generateStaticParams() {
 // Loading component for the blog post
 function LoadingSkeleton() {
   return (
-    <div className="min-h-[60vh] pb-24">
+    <div className="page-container min-h-[60vh] pb-[var(--page-padding-bottom)]">
       <div className="space-y-6">
         {/* Title */}
         <div className="skeleton_wrapper w-3/4 h-10 mb-4"></div>

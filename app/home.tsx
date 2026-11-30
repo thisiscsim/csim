@@ -49,7 +49,7 @@ function LazyVideo({ src }: { src: string }) {
     <div ref={containerRef}>
       <video
         ref={ref}
-        className="select-none object-cover w-full aspect-video"
+        className="select-none object-cover w-full aspect-video rounded-lg"
         loop
         muted
         playsInline
@@ -71,11 +71,17 @@ interface HomePageProps {
 
 export default function HomePage({ media }: HomePageProps) {
   return (
-    <div className="flex min-h-screen -mx-4 flex-col items-center gap-[32px] px-5 pb-16 pt-[72px] md:px-8 md:pb-[82px] md:pt-[55px]">
+    <div
+      className="flex min-h-screen flex-col items-center gap-8"
+      style={{
+        paddingTop: 'var(--page-padding-top)',
+        paddingBottom: 'var(--page-padding-bottom)',
+      }}
+    >
       <div className="top-blur" />
 
       {/* Bio Section */}
-      <div className="flex w-full max-w-full flex-col items-center justify-center gap-[12px] pb-[10px] md:w-[574px] md:px-[12px]">
+      <div className="page-measure flex flex-col items-center justify-center gap-3 pb-2.5">
         <motion.div className="w-full" {...stagger(0)}>
           <p className="text-[14px]/[22px] font-medium fg-base">Christopher Sim</p>
           <p className="text-[14px]/[22px] fg-subtle">Software designer based in San Francisco</p>
@@ -157,12 +163,12 @@ export default function HomePage({ media }: HomePageProps) {
       </div>
 
       {/* Divider */}
-      <motion.div className="w-full md:w-[550px] max-w-full" {...stagger(2)}>
+      <motion.div className="page-measure" {...stagger(2)}>
         <div className="mx-auto h-px w-[32px] bg-[var(--fg-base)] opacity-15" />
       </motion.div>
 
       {/* Media */}
-      <div className="flex w-full flex-col items-center gap-[12px] md:-mx-8 md:w-screen">
+      <div className="flex w-full flex-col items-center gap-3">
         {media.map((item, i) => (
           <motion.div key={item.name} className="w-full md:w-auto" {...stagger(3 + i)}>
             {item.isVideo ? (
@@ -174,7 +180,7 @@ export default function HomePage({ media }: HomePageProps) {
               <img
                 alt={item.name}
                 src={item.url}
-                className="select-none object-cover w-full aspect-video md:w-[978px] md:h-[550px] md:mx-auto md:block"
+                className="select-none object-cover w-full aspect-video rounded-lg md:w-[978px] md:h-[550px] md:mx-auto md:block"
                 loading={i === 0 ? 'eager' : 'lazy'}
                 fetchPriority={i === 0 ? 'high' : 'auto'}
               />
@@ -184,16 +190,16 @@ export default function HomePage({ media }: HomePageProps) {
       </div>
 
       {/* Divider */}
-      <motion.div className="w-full md:w-[550px] max-w-full" {...stagger(3 + media.length)}>
+      <motion.div className="page-measure" {...stagger(3 + media.length)}>
         <div className="mx-auto h-px w-[32px] bg-[var(--fg-base)] opacity-15" />
       </motion.div>
 
       {/* Footer */}
       <motion.div
-        className="flex w-full max-w-full flex-col items-center justify-center px-[12px] pt-[10px] md:w-[574px]"
+        className="page-measure flex flex-col items-center justify-center pt-2.5"
         {...stagger(4 + media.length)}
       >
-        <div className="w-full max-w-full text-center text-[12px]/[16px] fg-muted md:w-[550px]">
+        <div className="w-full text-center text-[12px]/[16px] fg-muted">
           <p>No trackers used on this site, enjoy your privacy.</p>
           <p>Site design and content &copy; 2026 Christopher Sim.</p>
         </div>

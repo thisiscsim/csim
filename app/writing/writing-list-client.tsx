@@ -60,7 +60,7 @@ export function WritingListClient({ posts }: WritingListClientProps) {
     <>
       <div className="top-blur" />
 
-      <div className="max-w-5xl mx-auto py-16 px-4">
+      <div className="page-container">
         <motion.div
           className="space-y-0"
           initial="hidden"
@@ -85,7 +85,11 @@ export function WritingListClient({ posts }: WritingListClientProps) {
                   <motion.div key={post.id} variants={itemVariants}>
                     <Link
                       href={`/writing/${post.slug}`}
-                      className="flex items-center gap-8 py-[12px] -mx-4 px-4 rounded-lg"
+                      className="flex items-center gap-8 py-[12px] rounded-lg"
+                      style={{
+                        marginInline: 'calc(var(--page-padding-x) * -1)',
+                        paddingInline: 'var(--page-padding-x)',
+                      }}
                       onMouseEnter={() => setHoveredId(post.id)}
                       onMouseLeave={() => setHoveredId(null)}
                       prefetch={true}

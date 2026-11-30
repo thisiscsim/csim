@@ -12,7 +12,7 @@ import { SpeedInsights } from '@vercel/speed-insights/next';
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#ffffff',
+  themeColor: '#fdfdfc',
 };
 
 export const metadata: Metadata = {
@@ -77,29 +77,7 @@ export default async function RootLayout({
             <ScrollToTop />
             {/* Basic Navigation */}
             <BasicNavigation />
-            <div className="mx-auto max-w-[1440px]">
-              <div className="flex min-h-dvh w-full relative">
-                {/* Left side - Main content */}
-                <div className="flex-1">
-                  <div className="mx-auto max-w-[700px] px-4 pt-[100px]">
-                    <div className="flex-1">{children}</div>
-                  </div>
-                </div>
-
-                {/* Right side - Space for navigation */}
-                {/* <div className="w-[440px] shrink-0"></div> */}
-              </div>
-            </div>
-
-            {/* Fixed navigation with max-width constraint */}
-            {/* <div
-              className="fixed top-1/2 -translate-y-1/2 w-[440px] max-w-[440px] pr-16"
-              style={{
-                right: 'max(1rem, calc((100vw - 1440px) / 2))',
-              }}
-            >
-              <PersistentNavigation blogPosts={blogPosts} />
-            </div> */}
+            {children}
           </LenisProvider>
         </ThemeProvider>
         <Analytics />

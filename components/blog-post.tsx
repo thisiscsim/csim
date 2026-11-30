@@ -1,6 +1,7 @@
 'use client';
 import { useState, useEffect, memo, useMemo, useRef } from 'react';
 import { motion } from 'motion/react';
+import Link from 'next/link';
 import type { NotionBlogPost } from '@/lib/notion/blog';
 import MarkdownContent from './markdown-content';
 
@@ -45,6 +46,14 @@ const VARIANTS_SECTION = {
 interface BlogPostProps {
   post: NotionBlogPost;
   content: string;
+}
+
+function getPagePaddingTop(): number {
+  if (typeof window === 'undefined') return 160;
+  const container = document.querySelector('.page-container');
+  if (!container) return 160;
+  const parsed = Number.parseFloat(getComputedStyle(container).paddingTop);
+  return Number.isFinite(parsed) ? parsed : 160;
 }
 
 function formatPostDate(date: string): string {
@@ -110,7 +119,7 @@ export default function BlogPost({ post, content }: BlogPostProps) {
       },
       {
         threshold: 0,
-        rootMargin: '-100px 0px 0px 0px', // Account for any fixed header
+        rootMargin: `-${getPagePaddingTop()}px 0px 0px 0px`,
       }
     );
 
@@ -168,75 +177,77 @@ export default function BlogPost({ post, content }: BlogPostProps) {
       {/* Table of Contents - Fixed Left Side */}
       {headings.length > 0 && (
         <motion.aside
-          className="fixed top-[155px] left-8 hidden w-[200px] xl:block"
+          className="page-aside"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.6, ease: 'easeOut' }}
         >
-          <nav style={{ fontSize: '11px', lineHeight: '16px' }}>
-            {/* Title that fades in when scrolled out of view - always in DOM to prevent layout shift */}
-            <div
-              className={`mb-4 transition-opacity duration-200 ${
-                isTitleVisible ? 'opacity-0 pointer-events-none' : 'opacity-100'
-              }`}
-            >
+          <Link href="/writing" className="page-back">
+            Writing
+          </Link>
+
+          <div className="page-toc">
+            <nav>
               <button
+                type="button"
+                className="page-toc-title"
+                style={{
+                  opacity: isTitleVisible ? 0 : 1,
+                  pointerEvents: isTitleVisible ? 'none' : 'auto',
+                }}
                 onClick={() => {
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className="block cursor-pointer text-left transition-colors duration-300 fg-muted hover:fg-subtle"
               >
                 {post.title}
               </button>
-            </div>
 
-            <ul className="space-y-2 list-none p-0 m-0">
-              {headings.map((heading) => (
-                <li key={heading.id}>
-                  <a
-                    href={`#${heading.id}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      const element = document.getElementById(heading.id);
-                      if (element) {
-                        const yOffset = -100;
-                        const y =
-                          element.getBoundingClientRect().top + window.pageYOffset + yOffset;
-                        window.scrollTo({ top: y, behavior: 'smooth' });
-                      }
-                    }}
-                    className={`block font-normal transition-colors duration-300 ${
-                      activeId === heading.id ? 'fg-base' : 'fg-muted hover:fg-subtle'
-                    }`}
-                  >
-                    {heading.text}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
+              <ul className="page-toc-list">
+                {headings.map((heading) => (
+                  <li key={heading.id}>
+                    <a
+                      href={`#${heading.id}`}
+                      data-active={activeId === heading.id ? 'true' : undefined}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        const element = document.getElementById(heading.id);
+                        if (element) {
+                          const yOffset = -getPagePaddingTop();
+                          const y =
+                            element.getBoundingClientRect().top + window.pageYOffset + yOffset;
+                          window.scrollTo({ top: y, behavior: 'smooth' });
+                        }
+                      }}
+                    >
+                      {heading.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
         </motion.aside>
       )}
 
       {/* Main Content */}
-      <div className="mx-auto mt-[55px] w-full max-w-[574px] px-[12px] pb-[82px]">
+      <div className="page-container">
         <motion.div
           key={post.slug}
-          className="flex flex-col gap-[12px]"
+          className="article-measure flex flex-col"
           variants={VARIANTS_CONTAINER}
           initial="hidden"
           animate="visible"
         >
-          <motion.header variants={VARIANTS_SECTION}>
-            <div className="text-[14px]/[22px] font-medium">
-              <h1
-                ref={titleRef}
-                className="text-[14px]/[22px] font-medium transition-colors duration-300 fg-base"
-              >
-                {post.title}
-              </h1>
-              <p className="transition-colors duration-300 fg-muted">{formatPostDate(post.date)}</p>
-            </div>
+          <motion.header className="page-header" variants={VARIANTS_SECTION}>
+            <h1
+              ref={titleRef}
+              className="text-[14px]/[20px] font-medium tracking-[-0.09px] transition-colors duration-300 fg-base"
+            >
+              {post.title}
+            </h1>
+            <p className="text-[14px]/[20px] tracking-[-0.09px] transition-colors duration-300 fg-muted">
+              {formatPostDate(post.date)}
+            </p>
           </motion.header>
 
           <motion.main variants={VARIANTS_SECTION}>
@@ -244,7 +255,7 @@ export default function BlogPost({ post, content }: BlogPostProps) {
               {isLoading ? (
                 <LoadingSkeleton />
               ) : (
-                <div className="w-full max-w-none fg-base transition-colors duration-300">
+                <div className="w-full fg-base transition-colors duration-300">
                   <MarkdownContent content={content} />
                 </div>
               )}
