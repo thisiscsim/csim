@@ -168,11 +168,11 @@ export default function HomePage({ media }: HomePageProps) {
       </motion.div>
 
       {/* Media */}
-      <div className="flex w-full flex-col items-center gap-3">
+      <div className="flex w-full flex-col items-center gap-3 px-[var(--page-padding-x)]">
         {media.map((item, i) => (
-          <motion.div key={item.name} className="w-full md:w-auto" {...stagger(3 + i)}>
+          <motion.div key={item.name} className="w-full max-w-[978px]" {...stagger(3 + i)}>
             {item.isVideo ? (
-              <div className="w-full md:w-[978px] md:mx-auto">
+              <div className="w-full">
                 <LazyVideo src={item.url} />
               </div>
             ) : (
@@ -180,7 +180,7 @@ export default function HomePage({ media }: HomePageProps) {
               <img
                 alt={item.name}
                 src={item.url}
-                className="select-none object-cover w-full aspect-video rounded-lg md:w-[978px] md:h-[550px] md:mx-auto md:block"
+                className="select-none object-cover w-full aspect-video rounded-lg"
                 loading={i === 0 ? 'eager' : 'lazy'}
                 fetchPriority={i === 0 ? 'high' : 'auto'}
               />
