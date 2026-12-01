@@ -37,17 +37,15 @@
   --page-padding-bottom: 40px; /* 2.5rem */
   --page-content-width: 550px;
   --article-max-width: 70ch;
-  --aside-top: var(--page-padding-top);
-  --aside-left: 80px;
-  --aside-break: 1080px;
-  --toc-max-width: 160px;
-  --toc-offset-top: 30px;
-  --toc-font-size: 13px;
-  --toc-line-height: 1.2;
-  --toc-letter-spacing: -0.04px;
-  --toc-font-weight: 460;
-  --toc-gap: 8px;
-  --toc-title-padding-bottom: 16px;
+  --aside-top: 155px;
+  --aside-left: 2rem;
+  --toc-max-width: 200px;
+  --toc-font-size: 11px;
+  --toc-line-height: 16px;
+  --toc-letter-spacing: normal;
+  --toc-font-weight: 400;
+  --toc-gap: 0.5rem;
+  --toc-title-padding-bottom: 1rem;
   --header-gap: 4px;
   --header-padding-bottom: 8px; /* 0.5rem */
   --max-width: var(--page-max-width);
@@ -120,37 +118,13 @@
   position: fixed;
   top: var(--aside-top);
   left: var(--aside-left);
-  max-width: var(--toc-max-width);
+  width: var(--toc-max-width);
 }
 
-@media (min-width: 1080px) {
+@media (min-width: 80rem) {
   .page-aside {
     display: block;
   }
-}
-
-.page-back {
-  display: flex;
-  align-items: center;
-  padding: 4px 0;
-  color: var(--fg-muted);
-  font-size: 14px;
-  font-weight: 460;
-  line-height: 20px;
-  letter-spacing: -0.09px;
-  transition: color 0.1s;
-}
-
-.page-back:hover {
-  color: var(--fg-subtle);
-}
-
-.page-toc {
-  padding-top: var(--toc-offset-top);
-}
-
-.page-toc nav {
-  max-width: var(--toc-max-width);
 }
 
 .page-toc-title {
@@ -168,12 +142,9 @@
   letter-spacing: var(--toc-letter-spacing);
   cursor: pointer;
   text-align: left;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
   transition:
-    color 0.4s,
-    opacity 0.4s;
+    color 0.3s,
+    opacity 0.2s;
 }
 
 .page-toc-title:hover {
@@ -197,17 +168,15 @@
   font-weight: var(--toc-font-weight);
   line-height: var(--toc-line-height);
   letter-spacing: var(--toc-letter-spacing);
-  transition: color 0.1s;
+  transition: color 0.3s;
 }
 
-.page-toc-list a:hover,
-.page-toc-list a[data-active='true'] {
-  color: rgba(18, 18, 18, 0.8);
+.page-toc-list a:hover {
+  color: var(--fg-subtle);
 }
 
-.dark .page-toc-list a:hover,
-.dark .page-toc-list a[data-active='true'] {
-  color: rgba(255, 255, 255, 0.8);
+.page-toc-list a[aria-current='location'] {
+  color: var(--fg-base);
 }
 
 .page-header {
