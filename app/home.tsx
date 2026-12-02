@@ -98,7 +98,8 @@ export default function HomePage({ media }: HomePageProps) {
             >
               OpenAI
             </a>{' '}
-            working on Codex. Previously, I was one of the earliest designers at{' '}
+            working on Codex, ChatGPT, and Dots for Enterprise. Previously, I was one of the
+            earliest designers at{' '}
             <a
               href="https://harvey.ai/"
               target="_blank"
